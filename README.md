@@ -1,4 +1,4 @@
-# @redeyed/sentinel-vue
+# @redeyed_/sentinel-vue
 
 A Vue 3 component for the **Redeyed Sentinel** CAPTCHA. Drop a privacy-first,
 bot-resistant human check into any Vue app with a single tag.
@@ -9,7 +9,7 @@ key at **<https://redeyed.com/developers>**.
 ## Install
 
 ```bash
-npm install @redeyed/sentinel-vue
+npm install @redeyed_/sentinel-vue
 # vue ^3 is a peer dependency you already have in your app
 ```
 
@@ -17,7 +17,7 @@ npm install @redeyed/sentinel-vue
 
 ```vue
 <script setup lang="ts">
-import { SentinelCaptcha } from '@redeyed/sentinel-vue';
+import { SentinelCaptcha } from '@redeyed_/sentinel-vue';
 
 function onVerify(token: string) {
   // Send `token` to YOUR server, then verify it (see "Server-side verification").
@@ -44,7 +44,7 @@ The default export is a Vue plugin that registers `<SentinelCaptcha>` for you:
 
 ```ts
 import { createApp } from 'vue';
-import RedeyedCaptcha from '@redeyed/sentinel-vue';
+import RedeyedCaptcha from '@redeyed_/sentinel-vue';
 import App from './App.vue';
 
 createApp(App).use(RedeyedCaptcha).mount('#app');
