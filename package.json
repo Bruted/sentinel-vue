@@ -1,0 +1,57 @@
+{
+  "name": "@redeyed/sentinel-vue",
+  "version": "1.0.0",
+  "description": "Vue 3 component for the Redeyed Sentinel CAPTCHA widget.",
+  "license": "MIT",
+  "author": "Redeyed Corporation <dev@redeyed.com>",
+  "homepage": "https://redeyed.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/redeyed/sentinel-vue.git"
+  },
+  "bugs": {
+    "url": "https://redeyed.com/developers"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "vite build && vue-tsc --declaration --emitDeclarationOnly --outDir dist",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "vue": "^3.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vite": "^5.2.0",
+    "vue": "^3.4.0",
+    "vue-tsc": "^2.0.0"
+  },
+  "keywords": [
+    "redeyed",
+    "sentinel",
+    "captcha",
+    "vue",
+    "vue3",
+    "bot-protection",
+    "security",
+    "human-verification",
+    "component"
+  ],
+  "sideEffects": false
+}
