@@ -57,6 +57,15 @@ export const SentinelCaptcha = defineComponent({
       type: String as PropType<string>,
       default: undefined,
     },
+    /**
+     * Optional challenge difficulty: "easy" | "medium" | "hard" | "max" or 1-6
+     * (maps to `data-difficulty`). Only raises difficulty above the adaptive
+     * baseline — a risky visitor is always challenged hard regardless.
+     */
+    difficulty: {
+      type: [String, Number] as PropType<string | number>,
+      default: undefined,
+    },
     /** Override the Sentinel host. Defaults to https://redeyed.com. */
     baseUrl: {
       type: String as PropType<string>,
@@ -133,6 +142,9 @@ export const SentinelCaptcha = defineComponent({
       if (props.widget) attrs['data-widget'] = props.widget;
       if (props.theme) attrs['data-theme'] = props.theme;
       if (props.scheme) attrs['data-scheme'] = props.scheme;
+      if (props.difficulty != null && props.difficulty !== '') {
+        attrs['data-difficulty'] = String(props.difficulty);
+      }
 
       return h('div', { ref: root, ...attrs });
     };
