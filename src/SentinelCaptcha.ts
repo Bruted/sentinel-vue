@@ -57,6 +57,11 @@ export const SentinelCaptcha = defineComponent({
       type: String as PropType<string>,
       default: undefined,
     },
+    /** Optional widget width, e.g. "full" | "100%" | "340px" (maps to `data-width`). */
+    width: {
+      type: String as PropType<string>,
+      default: undefined,
+    },
     /**
      * Optional challenge difficulty: "easy" | "medium" | "hard" | "max" or 1-6
      * (maps to `data-difficulty`). Only raises difficulty above the adaptive
@@ -142,6 +147,7 @@ export const SentinelCaptcha = defineComponent({
       if (props.widget) attrs['data-widget'] = props.widget;
       if (props.theme) attrs['data-theme'] = props.theme;
       if (props.scheme) attrs['data-scheme'] = props.scheme;
+      if (props.width) attrs['data-width'] = props.width;
       if (props.difficulty != null && props.difficulty !== '') {
         attrs['data-difficulty'] = String(props.difficulty);
       }
