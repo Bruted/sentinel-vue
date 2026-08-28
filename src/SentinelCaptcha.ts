@@ -71,6 +71,15 @@ export const SentinelCaptcha = defineComponent({
       type: [String, Number] as PropType<string | number>,
       default: undefined,
     },
+    /**
+     * Optional number of verification steps, 1-7 (maps to `data-widget-steps`).
+     * Paid plans only. A floor, like difficulty: it can raise the count above
+     * the adaptive baseline, never lower it.
+     */
+    widgetSteps: {
+      type: Number as PropType<number>,
+      default: undefined,
+    },
     /** Override the Sentinel host. Defaults to https://redeyed.com. */
     baseUrl: {
       type: String as PropType<string>,
@@ -150,6 +159,9 @@ export const SentinelCaptcha = defineComponent({
       if (props.width) attrs['data-width'] = props.width;
       if (props.difficulty != null && props.difficulty !== '') {
         attrs['data-difficulty'] = String(props.difficulty);
+      }
+      if (props.widgetSteps != null) {
+        attrs['data-widget-steps'] = String(props.widgetSteps);
       }
 
       return h('div', { ref: root, ...attrs });
